@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kotha Sutej Reddy — Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #FAF7F3;
+      color: #1A1A1A;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      padding: 60px 48px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    @media print {
+      body { padding: 0; }
+      @page { margin: 0.75in 0.6in; }
+    }
+
+    /* ─── Header ─── */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 40px;
+      padding-bottom: 32px;
+      border-bottom: 2px solid #1A1A1A;
+    }
+    .header-left h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.0;
+      text-transform: uppercase;
+      color: #1A1A1A;
+    }
+    .header-left h1 .sutej {
+      display: block;
+      font-size: 42px;
+      letter-spacing: 0.04em;
+      padding: 2px 0;
+    }
+    .header-left .title {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #8A8A8A;
+      margin-top: 10px;
+    }
+    .header-right {
+      text-align: right;
+      font-size: 10px;
+      line-height: 1.8;
+      color: #8A8A8A;
+      letter-spacing: 0.05em;
+    }
+    .header-right a {
+      color: #1A1A1A;
+      text-decoration: none;
+    }
+    .header-right a:hover { text-decoration: underline; }
+
+    /* ─── Section ─── */
+    .section { margin-bottom: 32px; }
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #1A1A1A;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+
+    /* ─── Summary ─── */
+    .summary {
+      font-size: 12px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: #555;
+      max-width: 85%;
+    }
+
+    /* ─── Skills Grid ─── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 32px;
+    }
+    .skill-cat h4 {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8A8A8A;
+      margin-bottom: 6px;
+    }
+    .skill-cat p {
+      font-size: 11px;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    /* ─── Project ─── */
+    .project {
+      margin-bottom: 18px;
+    }
+    .project:last-child { margin-bottom: 0; }
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .project-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #1A1A1A;
+    }
+    .project-role {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #8A8A8A;
+    }
+    .project-year {
+      font-size: 10px;
+      color: #B5B0A9;
+      font-weight: 400;
+    }
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      margin-top: 4px;
+    }
+    .project-tech span {
+      font-size: 8px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8A8A8A;
+      border: 1px solid rgba(0,0,0,0.08);
+      padding: 2px 8px;
+    }
+    .project-desc {
+      font-size: 11px;
+      color: #555;
+      font-weight: 300;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    /* ─── Education / Experience ─── */
+    .entry {
+      margin-bottom: 14px;
+    }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .entry-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1A1A1A;
+    }
+    .entry-org {
+      font-size: 11px;
+      color: #8A8A8A;
+      font-weight: 400;
+    }
+    .entry-date {
+      font-size: 10px;
+      color: #B5B0A9;
+      font-weight: 400;
+    }
+    .entry-desc {
+      font-size: 11px;
+      color: #555;
+      font-weight: 300;
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+    .entry-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      margin-top: 5px;
+    }
+    .entry-tags span {
+      font-size: 8px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8A8A8A;
+      border: 1px solid rgba(0,0,0,0.08);
+      padding: 2px 8px;
+    }
+
+    /* ─── Certificate ─── */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .cert-item {
+      border: 1px solid rgba(0,0,0,0.06);
+      padding: 12px;
+    }
+    .cert-item h4 {
+      font-size: 11px;
+      font-weight: 600;
+      color: #1A1A1A;
+      line-height: 1.4;
+    }
+    .cert-item .cert-meta {
+      font-size: 9px;
+      color: #8A8A8A;
+      margin-top: 4px;
+    }
+
+    /* ─── Contact footer ─── */
+    .contact-bar {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(0,0,0,0.08);
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      font-size: 10px;
+      color: #8A8A8A;
+    }
+    .contact-bar a {
+      color: #8A8A8A;
+      text-decoration: none;
+    }
+    .contact-bar a:hover { color: #1A1A1A; }
+  </style>
+</head>
+<body>
+
+  <!-- ─── HEADER ─── -->
+  <div class="header">
+    <div class="header-left">
+      <h1>
+        KOTHA
+        <span class="sutej">SUTEJ</span>
+        REDDY
+      </h1>
+      <div class="title">AI Engineer · Full Stack Developer · Machine Learning Enthusiast</div>
+    </div>
+    <div class="header-right">
+      Hyderabad, India<br />
+      <a href="mailto:kothasutej@gmail.com">kothasutej@gmail.com</a><br />
+      <a href="tel:+919392060730">+91 9392060730</a><br />
+      <a href="https://github.com/sutejreddy356">github.com/sutejreddy356</a><br />
+      <a href="https://linkedin.com/in/sutej-reddy-2b06a83a8">linkedin.com/in/sutej-reddy-2b06a83a8</a>
+    </div>
+  </div>
+
+  <!-- ─── PROFESSIONAL SUMMARY ─── -->
+  <div class="section">
+    <div class="section-title">Professional Summary</div>
+    <p class="summary">
+      Computer Science Engineering student with deep expertise in Artificial Intelligence, Machine Learning, 
+      Full Stack Development, and Intelligent Systems. Proven track record of building AI-powered applications, 
+      computer vision systems, and scalable full stack platforms. Passionate about transforming complex 
+      problems into elegant, production-ready software solutions.
+    </p>
+  </div>
+
+  <!-- ─── EDUCATION ─── -->
+  <div class="section">
+    <div class="section-title">Education</div>
+    <div class="entry">
+      <div class="entry-header">
+        <div>
+          <span class="entry-title">B.Tech Computer Science Engineering</span>
+          <span class="entry-org"> — Malla Reddy University</span>
+        </div>
+        <span class="entry-date">2023 – 2027</span>
+      </div>
+      <div class="entry-desc">Hyderabad, India</div>
+      <div class="entry-tags">
+        <span>Artificial Intelligence</span>
+        <span>Machine Learning</span>
+        <span>Data Science</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TECHNICAL SKILLS ─── -->
+  <div class="section">
+    <div class="section-title">Technical Skills</div>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <h4>Programming Languages</h4>
+        <p>Java, Python, JavaScript, HTML5, CSS3</p>
+      </div>
+      <div class="skill-cat">
+        <h4>Frontend Engineering</h4>
+        <p>React, Vite, Responsive Design, UI Development, Component Architecture</p>
+      </div>
+      <div class="skill-cat">
+        <h4>Backend Engineering</h4>
+        <p>Spring Boot, REST APIs, Node.js, Authentication Systems, Backend Architecture</p>
+      </div>
+      <div class="skill-cat">
+        <h4>Databases &amp; Cloud</h4>
+        <p>MySQL, Firebase, Database Design, Real-Time Systems, Cloud Integration</p>
+      </div>
+      <div class="skill-cat">
+        <h4>AI &amp; Machine Learning</h4>
+        <p>TensorFlow, Scikit-Learn, OpenCV, CNN, LSTM, Deep Learning, Computer Vision, NLP</p>
+      </div>
+      <div class="skill-cat">
+        <h4>Tools &amp; Development</h4>
+        <p>Git, GitHub, VS Code, Postman, Maven, Figma</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PROJECTS ─── -->
+  <div class="section">
+    <div class="section-title">Featured Projects</div>
+
+    <div class="project">
+      <div class="project-header">
+        <div>
+          <span class="project-name">FINZEN</span>
+          <span class="project-role"> — AI Stock Market Intelligence Platform</span>
+        </div>
+        <span class="project-year">2026</span>
+      </div>
+      <div class="project-desc">
+        AI-powered stock market intelligence platform providing AI scores, confidence analysis, risk 
+        assessment, forecasting, and portfolio tracking. Features include AI Score Engine, Risk Analysis, 
+        Confidence Scoring, Portfolio Tracking, Technical Indicators, Watchlist, and Market Forecasting.
+      </div>
+      <div class="project-tech">
+        <span>Python</span><span>TensorFlow</span><span>LSTM</span><span>Spring Boot</span><span>React</span><span>MySQL</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-header">
+        <div>
+          <span class="project-name">AI Assistant</span>
+          <span class="project-role"> — Conversational Artificial Intelligence</span>
+        </div>
+        <span class="project-year">2026</span>
+      </div>
+      <div class="project-desc">
+        AI-powered assistant capable of code generation, explanation, debugging, and intelligent 
+        conversations. Built with modern NLP techniques and LLM integration for developer assistance.
+      </div>
+      <div class="project-tech">
+        <span>Python</span><span>FastAPI</span><span>React</span><span>NLP</span><span>LLMs</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-header">
+        <div>
+          <span class="project-name">Handwritten Digit Recognition</span>
+          <span class="project-role"> — Deep Learning Computer Vision</span>
+        </div>
+        <span class="project-year">2025</span>
+      </div>
+      <div class="project-desc">
+        CNN-based handwritten digit recognition system capable of predicting user-drawn digits in real 
+        time with high accuracy. Features interactive drawing canvas, real-time prediction, and confidence scoring.
+      </div>
+      <div class="project-tech">
+        <span>Python</span><span>TensorFlow</span><span>CNN</span><span>Deep Learning</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-header">
+        <div>
+          <span class="project-name">Face Detection System</span>
+          <span class="project-role"> — Computer Vision</span>
+        </div>
+        <span class="project-year">2025</span>
+      </div>
+      <div class="project-desc">
+        Real-time face detection application built using OpenCV and image processing techniques for 
+        detecting and tracking faces in video streams and images.
+      </div>
+      <div class="project-tech">
+        <span>Python</span><span>OpenCV</span><span>Computer Vision</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── EXPERIENCE ─── -->
+  <div class="section">
+    <div class="section-title">Internship Experience</div>
+    <div class="entry">
+      <div class="entry-header">
+        <div>
+          <span class="entry-title">Java Full Stack Developer Intern</span>
+          <span class="entry-org"> — AICTE – EduSkills</span>
+        </div>
+        <span class="entry-date">Jan 2026 – Mar 2026</span>
+      </div>
+      <div class="entry-desc">
+        Completed a virtual internship focused on building full stack Java applications using Spring Boot, 
+        Hibernate, and modern web technologies. Gained hands-on experience with the complete software 
+        development lifecycle.
+      </div>
+      <div class="entry-tags">
+        <span>HTML</span><span>CSS</span><span>Bootstrap</span><span>JavaScript</span><span>jQuery</span>
+        <span>Core Java</span><span>Advanced Java</span><span>Spring Framework</span>
+        <span>Spring Boot</span><span>Hibernate</span><span>MySQL</span><span>Git</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── CERTIFICATIONS ─── -->
+  <div class="section">
+    <div class="section-title">Certifications</div>
+    <div class="cert-grid">
+      <div class="cert-item">
+        <h4>Java Full Stack Internship Credential</h4>
+        <div class="cert-meta">EduSkills — June 2026</div>
+        <div class="entry-tags" style="margin-top:6px">
+          <span>Java</span><span>Spring Boot</span><span>Hibernate</span><span>MySQL</span>
+        </div>
+      </div>
+      <div class="cert-item">
+        <h4>Deloitte Data Analytics Job Simulation</h4>
+        <div class="cert-meta">Deloitte — April 2026</div>
+        <div class="entry-tags" style="margin-top:6px">
+          <span>Data Analytics</span><span>Business Analytics</span><span>Forensic Technology</span>
+        </div>
+      </div>
+      <div class="cert-item">
+        <h4>Java Full Stack Internship</h4>
+        <div class="cert-meta">EduSkills — March 2026</div>
+        <div class="entry-tags" style="margin-top:6px">
+          <span>Java</span><span>Spring Boot</span><span>Hibernate</span><span>Web Development</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── CONTACT BAR ─── -->
+  <div class="contact-bar">
+    <span>KOTHA SUTEJ REDDY</span>
+    <a href="mailto:kothasutej@gmail.com">kothasutej@gmail.com</a>
+    <a href="tel:+919392060730">+91 9392060730</a>
+    <a href="https://github.com/sutejreddy356">GitHub</a>
+    <a href="https://linkedin.com/in/sutej-reddy-2b06a83a8">LinkedIn</a>
+  </div>
+
+</body>
+</html>

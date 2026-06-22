@@ -1,6 +1,7 @@
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import ContactForm from './ContactForm'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -17,8 +18,6 @@ const SOCIAL_LINKS = [
 
 export default function Contact() {
   const sectionRef = useRef(null)
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' })
-  const [submitted, setSubmitted] = useState(false)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -38,17 +37,6 @@ export default function Contact() {
     }, sectionRef)
     return () => ctx.revert()
   }, [])
-
-  const handleChange = (e) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))
-  }
-
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    const mailtoLink = `mailto:kothasutej@gmail.com?subject=Portfolio Contact from ${encodeURIComponent(formData.name)}&body=Name: ${encodeURIComponent(formData.name)}%0AEmail: ${encodeURIComponent(formData.email)}%0APhone: ${encodeURIComponent(formData.phone)}%0A%0A${encodeURIComponent(formData.message)}`
-    window.open(mailtoLink, '_blank')
-    setSubmitted(true)
-  }
 
   return (
     <section id="contact" ref={sectionRef} className="relative section-padding overflow-hidden">
@@ -136,80 +124,7 @@ export default function Contact() {
             <div className="dark-card p-8 md:p-10">
               <h3 className="text-lg md:text-xl font-semibold text-white mb-8">Send a Message</h3>
 
-              {submitted ? (
-                <div className="text-center py-12">
-                  <div className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-6 h-6 text-white/60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={1.5}
-                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                      />
-                    </svg>
-                  </div>
-                  <p className="text-white/70 text-sm">Message sent successfully!</p>
-                  <p className="text-white/40 text-xs mt-2">I'll get back to you soon.</p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div>
-                    <label className="text-[9px] tracking-[0.25em] uppercase text-white/30 block mb-2">Name</label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      placeholder="Your name"
-                      className="w-full bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-white/30 focus:bg-white/[0.06] transition-all duration-300"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-[9px] tracking-[0.25em] uppercase text-white/30 block mb-2">Email</label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      placeholder="your@email.com"
-                      className="w-full bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-white/30 focus:bg-white/[0.06] transition-all duration-300"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-[9px] tracking-[0.25em] uppercase text-white/30 block mb-2">Phone Number</label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="+91 98765 43210"
-                      className="w-full bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-white/30 focus:bg-white/[0.06] transition-all duration-300"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-[9px] tracking-[0.25em] uppercase text-white/30 block mb-2">
-                      Project Description
-                    </label>
-                    <textarea
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      rows={4}
-                      placeholder="Tell me about your project..."
-                      className="w-full bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-white/30 focus:bg-white/[0.06] transition-all duration-300 resize-none"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className="w-full bg-white text-[var(--card-dark-bg)] text-xs tracking-[0.2em] uppercase font-semibold py-4 rounded-xl hover:bg-white/90 hover:shadow-[0_8px_32px_rgba(255,255,255,0.1)] transition-all duration-400"
-                  >
-                    Send Message
-                  </button>
-                </form>
-              )}
+              <ContactForm />
             </div>
           </div>
         </div>
